@@ -89,3 +89,11 @@ Review migrations before using activation for a later release. Application rollb
 - Matching archive hashes, active services, private listener addresses, renewal configuration and backup restore were checked directly.
 
 Screenshots and initial browser results are in `docs/teamcore/production-20261024/`. Email release evidence is in `docs/teamcore/email-20261024/`. Repeat the non-destructive browser smoke test from the customer portal using `node scripts/verify-production-browser.mjs`. The older `deploy/verify-teamcore-production.cjs` creates a labelled contact and now sends a real sales notification because email is enabled; it removes its test database row and never prints credentials. For email verification use the documented, labelled workflow in `TEAM-CORE-EMAIL-NOTIFICATIONS.md`.
+
+## ChatGPT business profile verification, 12 December 2026
+
+The owner requested publication of the `business-profile-verification` meta tag with content `NHA7hyFsTKzuOz-m5stMbC1bh2YJSCUwmptoa9WtXNU`. It was published at 20:40 Asia/Karachi on 12 December 2026. The tag is in the homepage HTML head and the source template at `frontend/customer-portal/index.html`.
+
+The active release remains `/opt/teamcore/releases/20261104-01`. Its source `index.html` and generated `dist/index.html` received the tag through atomic file replacements. Removing the inserted tag reproduces each original file byte for byte. Originals and SHA-256 hashes are retained under `/var/lib/teamcore/backups/business-profile-verification-20261212T154046Z/`, with protected `manifest.json` mapping each file to its backup. Restoring these two files and restarting `teamcore-storefront` reverses the patch.
+
+The storefront restarted to reload its HTML template. Independent HTTPS checks returned 200 and exactly one matching tag inside the homepage head, including a request using the OAI-SearchBot user agent. The existing Google verification tag and asset references passed comparison, all 16 referenced script/style assets returned 200, and storefront/API health checks passed. The backend process ID remained 549105. Independent deployment review approved the scoped patch. ChatGPT business profile acceptance is checked separately in ChatGPT.
